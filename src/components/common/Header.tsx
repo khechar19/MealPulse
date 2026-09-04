@@ -96,7 +96,10 @@ export function Header({ onOpenCart, onSelectActiveOrder }: HeaderProps) {
           {/* CART BUTTON FOR STUDENT */}
           {currentUser?.role === 'STUDENT' && (
             <button
-              onClick={onOpenCart}
+              onClick={() => {
+                setIsProfileOpen(false);
+                onOpenCart?.();
+              }}
               className="flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-2xl text-xs font-semibold shadow-md transition-all active:scale-95"
             >
               <ShoppingBag className="w-4 h-4 text-emerald-400" />
@@ -125,45 +128,52 @@ export function Header({ onOpenCart, onSelectActiveOrder }: HeaderProps) {
 
               {/* PROFILE DROPDOWN SHEET */}
               {isProfileOpen && (
-                <div className="absolute right-0 top-12 w-64 bg-white rounded-3xl shadow-2xl border border-slate-200/90 p-4 space-y-3 z-50 animate-in fade-in duration-150">
-                  <div className="flex items-center space-x-3 pb-3 border-b border-slate-100">
-                    <img
-                      src={currentUser.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'}
-                      alt={currentUser.fullName}
-                      className="w-10 h-10 rounded-full border border-emerald-400 object-cover"
-                    />
-                    <div className="overflow-hidden">
-                      <h4 className="text-xs font-bold text-slate-900 truncate">{currentUser.fullName}</h4>
-                      <p className="text-[11px] text-slate-500 truncate">{currentUser.email}</p>
-                      <span className="inline-block mt-1 text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
-                        {currentUser.role.replace('_', ' ')}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1 text-xs text-slate-600">
-                    {currentUser.studentIdNumber && (
-                      <div className="flex justify-between py-1">
-                        <span className="text-slate-400">Student ID</span>
-                        <span className="font-mono font-semibold text-slate-800">{currentUser.studentIdNumber}</span>
+                <>
+                  {/* CLICK-OUTSIDE OVERLAY */}
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setIsProfileOpen(false)}
+                  />
+                  <div className="absolute right-0 top-12 w-64 bg-white rounded-3xl shadow-2xl border border-slate-200/90 p-4 space-y-3 z-50 animate-in fade-in duration-150">
+                    <div className="flex items-center space-x-3 pb-3 border-b border-slate-100">
+                      <img
+                        src={currentUser.avatarUrl || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100'}
+                        alt={currentUser.fullName}
+                        className="w-10 h-10 rounded-full border border-emerald-400 object-cover"
+                      />
+                      <div className="overflow-hidden">
+                        <h4 className="text-xs font-bold text-slate-900 truncate">{currentUser.fullName}</h4>
+                        <p className="text-[11px] text-slate-500 truncate">{currentUser.email}</p>
+                        <span className="inline-block mt-1 text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
+                          {currentUser.role.replace('_', ' ')}
+                        </span>
                       </div>
-                    )}
-                    <div className="flex justify-between py-1">
-                      <span className="text-slate-400">Campus</span>
-                      <span className="font-semibold text-slate-800">Apex Institute</span>
+                    </div>
+
+                    <div className="space-y-1 text-xs text-slate-600">
+                      {currentUser.studentIdNumber && (
+                        <div className="flex justify-between py-1">
+                          <span className="text-slate-400">Student ID</span>
+                          <span className="font-mono font-semibold text-slate-800">{currentUser.studentIdNumber}</span>
+                        </div>
+                      )}
+                      <div className="flex justify-between py-1">
+                        <span className="text-slate-400">Campus</span>
+                        <span className="font-semibold text-slate-800">Apex Institute</span>
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-slate-100">
+                      <button
+                        onClick={handleSignOut}
+                        className="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-all flex items-center justify-center space-x-2"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Sign Out</span>
+                      </button>
                     </div>
                   </div>
-
-                  <div className="pt-2 border-t border-slate-100">
-                    <button
-                      onClick={handleSignOut}
-                      className="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-all flex items-center justify-center space-x-2"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>Sign Out</span>
-                    </button>
-                  </div>
-                </div>
+                </>
               )}
             </div>
           )}

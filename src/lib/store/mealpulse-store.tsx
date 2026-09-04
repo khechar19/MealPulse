@@ -282,6 +282,13 @@ const INITIAL_SLOTS: PickupSlot[] = [
   { id: 'slot-5', canteenId: 'canteen-main', slotDate: '2026-08-16', startTime: '20:00', endTime: '20:15', maxCapacity: 40, currentReserved: 12, status: 'OPEN' },
   { id: 'slot-6', canteenId: 'canteen-hostel', slotDate: '2026-08-16', startTime: '19:15', endTime: '19:30', maxCapacity: 30, currentReserved: 28, status: 'ALMOST_FULL' },
   { id: 'slot-7', canteenId: 'canteen-hostel', slotDate: '2026-08-16', startTime: '19:30', endTime: '19:45', maxCapacity: 30, currentReserved: 14, status: 'OPEN' },
+  { id: 'slot-8', canteenId: 'canteen-hostel', slotDate: '2026-08-16', startTime: '19:45', endTime: '20:00', maxCapacity: 30, currentReserved: 8, status: 'OPEN' },
+  { id: 'slot-9', canteenId: 'canteen-cafe', slotDate: '2026-08-16', startTime: '19:00', endTime: '19:15', maxCapacity: 25, currentReserved: 10, status: 'OPEN' },
+  { id: 'slot-10', canteenId: 'canteen-cafe', slotDate: '2026-08-16', startTime: '19:15', endTime: '19:30', maxCapacity: 25, currentReserved: 23, status: 'ALMOST_FULL' },
+  { id: 'slot-11', canteenId: 'canteen-cafe', slotDate: '2026-08-16', startTime: '19:30', endTime: '19:45', maxCapacity: 25, currentReserved: 12, status: 'OPEN' },
+  { id: 'slot-12', canteenId: 'canteen-juice', slotDate: '2026-08-16', startTime: '19:00', endTime: '19:15', maxCapacity: 30, currentReserved: 8, status: 'OPEN' },
+  { id: 'slot-13', canteenId: 'canteen-juice', slotDate: '2026-08-16', startTime: '19:15', endTime: '19:30', maxCapacity: 30, currentReserved: 18, status: 'OPEN' },
+  { id: 'slot-14', canteenId: 'canteen-juice', slotDate: '2026-08-16', startTime: '19:30', endTime: '19:45', maxCapacity: 30, currentReserved: 5, status: 'OPEN' },
 ];
 
 const INITIAL_INVENTORY: InventoryItem[] = [
