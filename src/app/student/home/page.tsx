@@ -8,7 +8,8 @@ import { CanteenSelectorCard } from '@/components/student/CanteenSelectorCard';
 import { MenuBrowser } from '@/components/student/MenuBrowser';
 import { CartDrawer } from '@/components/student/CartDrawer';
 import { OrderStatusTracker } from '@/components/student/OrderStatusTracker';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight, ShoppingBag } from 'lucide-react';
+import { formatCurrency } from '@/lib/utils';
 
 export default function StudentHomePage() {
   const {
@@ -18,6 +19,8 @@ export default function StudentHomePage() {
     setSelectedCanteenId,
     activeStudentOrder,
     orders,
+    cart,
+    cartTotal,
   } = useMealPulse();
 
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -119,6 +122,35 @@ export default function StudentHomePage() {
             </div>
           )}
         </main>
+
+        {/* FLOATING CART BAR FOR QUICK ACCESS */}
+        {cart.length > 0 && !isCartOpen && (
+          <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md animate-in fade-in slide-in-from-bottom-3 duration-200">
+            <button
+              onClick={() => setIsCartOpen(true)}
+              className="w-full py-3.5 px-5 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white rounded-3xl shadow-2xl shadow-emerald-950/40 flex items-center justify-between font-bold text-sm border border-slate-700/80 transition-all cursor-pointer"
+            >
+              <div className="flex items-center space-x-3">
+                <div className="p-2 rounded-xl bg-emerald-500 text-white">
+                  <ShoppingBag className="w-4 h-4" />
+                </div>
+                <div className="text-left">
+                  <div className="text-xs text-slate-300">
+                    <span className="font-bold text-emerald-400">{cart.reduce((acc, i) => acc + i.quantity, 0)} item(s)</span> in cart
+                  </div>
+                  <div className="text-sm font-extrabold text-white font-mono">
+                    {formatCurrency(cartTotal)}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-2xl text-xs font-bold transition-colors">
+                <span>View Cart</span>
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </button>
+          </div>
+        )}
 
         {/* CART DRAWER */}
         <CartDrawer

@@ -7,7 +7,6 @@ import { formatCurrency } from '@/lib/utils';
 import { PaymentMethod, OrderType } from '@/types/mealpulse';
 import { X, ShoppingBag, Banknote, QrCode, ArrowRight, AlertTriangle, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { motion, AnimatePresence } from 'framer-motion';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -50,6 +49,21 @@ export function CartDrawer({ isOpen, onClose, onOrderSuccess }: CartDrawerProps)
     }
   }, [primaryCanteenId, availableSlots, selectedSlotId]);
 
+  // Handle ESC key and scroll locking
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    if (isOpen) {
+      document.addEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen, onClose]);
+
   const handleCheckout = async () => {
     if (cart.length === 0) return;
     setErrorMessage(null);
@@ -70,28 +84,19 @@ export function CartDrawer({ isOpen, onClose, onOrderSuccess }: CartDrawerProps)
     }
   };
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-[60] flex justify-end">
-          
-          {/* BACKDROP - CLICK OUTSIDE TO CLOSE */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm cursor-pointer"
-          />
+  if (!isOpen) return null;
 
-          {/* DRAWER PANEL */}
-          <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-            className="relative z-10 w-full max-w-lg bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto"
-          >
+  return (
+    <div className="fixed inset-0 z-[100] flex justify-end">
+      
+      {/* BACKDROP - CLICK OUTSIDE TO CLOSE */}
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm cursor-pointer transition-opacity duration-200"
+      />
+
+      {/* DRAWER PANEL */}
+      <div className="relative z-10 w-full max-w-lg bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto">
             
             {/* DRAWER HEADER */}
             <div className="p-4 sm:p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/80 sticky top-0 z-20 backdrop-blur-md">
@@ -314,9 +319,7 @@ export function CartDrawer({ isOpen, onClose, onOrderSuccess }: CartDrawerProps)
                 </button>
               </div>
             )}
-          </motion.div>
         </div>
-      )}
-    </AnimatePresence>
+      </div>
   );
 }
